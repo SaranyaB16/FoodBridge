@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard | FoodBridge</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">🌱 FoodBridge</div>
+    <div class="nav-links">
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="auth-container">
+    <div class="auth-card" style="max-width:850px">
+        <h1>Donor Dashboard</h1>
+        <p>Welcome, {{ current_user.name }}!</p>
+
+        <a href="/add-donation" class="auth-btn"
+           style="display:block;text-align:center;text-decoration:none">
+            + Add New Donation
+        </a>
+        <a href="/donation-requests" class="auth-btn"
+        style="display:block;text-align:center;text-decoration:none">
+        View Food Requests
+    </a>
+
+        <h2 style="margin-top:30px">My Donations</h2>
+
+        {% if donations %}
+            {% for donation in donations %}
+                <div class="message" style="margin-bottom:15px">
+                    <h3>{{ donation.food_name }}</h3>
+                    <p>Category: {{ donation.category }}</p>
+                    <p>Quantity: {{ donation.quantity }}</p>
+                    <p>Location: {{ donation.location }}</p>
+                    <p>Deadline: {{ donation.deadline }}</p>
+                    <p>Status: <strong>{{ donation.status }}</strong></p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>You haven't added any donations yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

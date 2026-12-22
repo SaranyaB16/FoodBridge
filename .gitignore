@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+foodbridge.db
+.env
+instance/
+.DS_Store

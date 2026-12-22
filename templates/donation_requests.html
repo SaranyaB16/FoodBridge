@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Requests | FoodBridge</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">🌱 FoodBridge</div>
+    <div class="nav-links">
+        <a href="/donor-dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="auth-container">
+    <div class="auth-card" style="max-width:850px">
+
+        <h1>Food Donation Requests</h1>
+        <p>Manage requests received from food recipients.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        {% if requests %}
+
+            {% for req in requests %}
+
+                <div class="message" style="margin-bottom:18px">
+
+                    <h3>{{ req.donation.food_name }}</h3>
+
+                    <p>
+                        Requested by:
+                        <strong>{{ req.recipient.name }}</strong>
+                    </p>
+
+                    <p>Quantity: {{ req.donation.quantity }}</p>
+
+                    <p>
+                        Status:
+                        <strong>{{ req.status }}</strong>
+                    </p>
+
+                    {% if req.status == 'Pending'
+                          and req.donation.status == 'Available' %}
+
+                        <form method="POST"
+                              action="{{ url_for('handle_request',
+                              request_id=req.id, action='approve') }}">
+
+                            <button type="submit" class="auth-btn">
+                                Approve Request
+                            </button>
+                        </form>
+
+                        <form method="POST"
+                              action="{{ url_for('handle_request',
+                              request_id=req.id, action='reject') }}">
+
+                            <button type="submit"
+                                    class="auth-btn"
+                                    style="background:#b84040">
+                                Reject Request
+                            </button>
+                        </form>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No food requests received yet.</p>
+
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>

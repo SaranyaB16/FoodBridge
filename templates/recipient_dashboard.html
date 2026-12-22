@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Food | FoodBridge</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">🌱 FoodBridge</div>
+    <div class="nav-links">
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="auth-container">
+    <div class="auth-card" style="max-width:850px">
+        <h1>Available Food Donations</h1>
+
+<form method="GET" action="{{ url_for('recipient_dashboard') }}"
+      class="search-form">
+
+    <input type="text"
+           name="search"
+           placeholder="Search food name..."
+           value="{{ search }}">
+
+    <select name="category">
+        <option value="">All Categories</option>
+        <option value="Cooked Food"
+            {% if category == 'Cooked Food' %}selected{% endif %}>
+            Cooked Food
+        </option>
+        <option value="Fruits"
+            {% if category == 'Fruits' %}selected{% endif %}>
+            Fruits
+        </option>
+        <option value="Vegetables"
+            {% if category == 'Vegetables' %}selected{% endif %}>
+            Vegetables
+        </option>
+        <option value="Packaged Food"
+            {% if category == 'Packaged Food' %}selected{% endif %}>
+            Packaged Food
+        </option>
+        <option value="Other"
+            {% if category == 'Other' %}selected{% endif %}>
+            Other
+        </option>
+    </select>
+
+    <input type="text"
+           name="location"
+           placeholder="Pickup location..."
+           value="{{ location }}">
+
+    <button type="submit" class="auth-btn">
+        Search Food
+    </button>
+
+    <a href="{{ url_for('recipient_dashboard') }}">
+        Clear Filters
+    </a>
+
+</form>
+
+        <p>Welcome, {{ current_user.name }}! Find food shared by our donors.</p>
+        {% with messages = get_flashed_messages() %}
+    {% for message in messages %}
+        <div class="message">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+        {% if donations %}
+            {% for donation in donations %}
+                <div class="message" style="margin-bottom:18px">
+                    <h3>🍲 {{ donation.food_name }}</h3>
+                    <p>Category: {{ donation.category }}</p>
+                    <p>Quantity: {{ donation.quantity }}</p>
+                    <p>Description: {{ donation.description }}</p>
+                    <p>Pickup Location: {{ donation.location }}</p>
+                    <p>Collection Deadline: {{ donation.deadline }}</p>
+                    <p>Donated by: {{ donation.donor.name }}</p>
+                    <strong>Available</strong>
+
+<form method="POST"
+      action="{{ url_for('request_donation', donation_id=donation.id) }}">
+    <button type="submit" class="auth-btn">
+        Request This Food
+    </button>
+</form>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No food donations are currently available. Please check again later.</p>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
